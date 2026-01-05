@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<tag1>
+ <tag2>
+ <tag3a>foobar</tag3a>
+ <tag3b>More random content</tag3b> 
+ Content that would be part of tag2
+ </tag2>
+ </tag1>
+
+<?xml version="1.0"?>
+<student>
+  <name>John</name>
+  <age>18</age>
+  <address>123 Elm St.</address>
+  <mother>
+    <name>Jane</name>
+    <age>48</age>
+  </mother>
+</student>
+
+<?xml version="1.0"?>
+<tag1>
+<tag2>
+</tag1>
+</tag2>
+

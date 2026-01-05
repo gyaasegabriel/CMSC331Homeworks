@@ -1,0 +1,126 @@
+Script started on 2025-10-28 00:31:44-04:00 [TERM="xterm-256color" TTY="/dev/pts/39" COLUMNS="201" LINES="28"]
+ggyaase1@linux4:calc_updated[ggyaase1@linux4 calc_updated]$ make clear
+
+rm -f *.o lex.yy.c *.tab.*  calc *.output
+ggyaase1@linux4:calc_updated[ggyaase1@linux4 calc_updated]$ make
+
+yacc -d -v calc.y
+cc    -c -o y.tab.o y.tab.c
+lex calc.l
+cc    -c -o lex.yy.o lex.yy.c
+cc -o calc y.tab.o lex.yy.o -lm 
+ggyaase1@linux4:calc_updated[ggyaase1@linux4 calc_updated]$ ./calc
+
+331 Calculator
+(type ? for help and . to exit)
+
+>> = true 1
+1
+
+>> = false 0
+0
+
+>> + 1 2
+3
+
+>> + + 1 2 3
+6
+
+>> == + + 1 2 3 + 1 + 2 3
+1
+
+>> + * 2 3 4
+10
+
+>> * + 2 3 4
+20
+
+>> + 2 * 3 4
+14
+
+>> = a 100
+100
+
+>> = b a
+100
+
+>> = a + a 1
+101
+
+>> > a 100
+1
+
+>> not true
+0
+
+>> not false
+1
+
+>> not not true
+1
+
+>> not < a 101
+1
+
+>> and 1 0
+0
+
+>> and 1 1
+1
+
+>> or 1 0
+1
+
+>> or 1 1
+1
+
+>> or 0 0
+0
+
+>> and > a 100 > a b
+1
+
+>> or true false
+1
+
+>> or false or false or false true
+1
+
+>> (or false (or false ( or false true)))
+1
+
+>> (or (or (or false false) false) true)
+1
+
+>> or > a b > b a
+1
+
+>> and a > 100 or > a b > b a
+1
+
+>> (and (> a 100) (or (> a b) (> b a)))
+1
+
+>> a
+101
+
+>> if true 100 200
+100
+
+>> if false 100 200
+200
+
+>> if == 100 + 99 1 ~1 ~2
+-1
+
+>> ~a
+-101
+
+>> .
+Exiting 331 calc
+
+ggyaase1@linux4:calc_updated[ggyaase1@linux4 calc_updated]$ exit
+
+exit
+
+Script done on 2025-10-28 00:37:11-04:00 [COMMAND_EXIT_CODE="0"]

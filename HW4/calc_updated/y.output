@@ -1,0 +1,837 @@
+   0  $accept : session $end
+
+   1  session :
+   2          | session toplevel '\n'
+
+   3  toplevel : expr
+   4           | '?'
+   5           | '.'
+
+   6  expr : NUMBER
+   7       | NAME
+   8       | '=' NAME expr
+   9       | EQ expr expr
+  10       | '+' expr expr
+  11       | '-' expr expr
+  12       | '*' expr expr
+  13       | '/' expr expr
+  14       | '~' expr
+  15       | '(' expr ')'
+  16       | '>' expr expr
+  17       | '<' expr expr
+  18       | OR expr expr
+  19       | AND expr expr
+  20       | NOT expr
+  21       | IF expr expr expr
+
+state 0
+	$accept : . session $end  (0)
+	session : .  (1)
+
+	.  reduce 1
+
+	session  goto 1
+
+
+state 1
+	$accept : session . $end  (0)
+	session : session . toplevel '\n'  (2)
+
+	$end  accept
+	NAME  shift 2
+	NUMBER  shift 3
+	EQ  shift 4
+	AND  shift 5
+	OR  shift 6
+	NOT  shift 7
+	IF  shift 8
+	'='  shift 9
+	'-'  shift 10
+	'+'  shift 11
+	'*'  shift 12
+	'/'  shift 13
+	'?'  shift 14
+	'.'  shift 15
+	'~'  shift 16
+	'('  shift 17
+	'>'  shift 18
+	'<'  shift 19
+	.  error
+
+	expr  goto 20
+	toplevel  goto 21
+
+
+state 2
+	expr : NAME .  (7)
+
+	.  reduce 7
+
+
+state 3
+	expr : NUMBER .  (6)
+
+	.  reduce 6
+
+
+state 4
+	expr : EQ . expr expr  (9)
+
+	NAME  shift 2
+	NUMBER  shift 3
+	EQ  shift 4
+	AND  shift 5
+	OR  shift 6
+	NOT  shift 7
+	IF  shift 8
+	'='  shift 9
+	'-'  shift 10
+	'+'  shift 11
+	'*'  shift 12
+	'/'  shift 13
+	'~'  shift 16
+	'('  shift 17
+	'>'  shift 18
+	'<'  shift 19
+	.  error
+
+	expr  goto 22
+
+
+state 5
+	expr : AND . expr expr  (19)
+
+	NAME  shift 2
+	NUMBER  shift 3
+	EQ  shift 4
+	AND  shift 5
+	OR  shift 6
+	NOT  shift 7
+	IF  shift 8
+	'='  shift 9
+	'-'  shift 10
+	'+'  shift 11
+	'*'  shift 12
+	'/'  shift 13
+	'~'  shift 16
+	'('  shift 17
+	'>'  shift 18
+	'<'  shift 19
+	.  error
+
+	expr  goto 23
+
+
+state 6
+	expr : OR . expr expr  (18)
+
+	NAME  shift 2
+	NUMBER  shift 3
+	EQ  shift 4
+	AND  shift 5
+	OR  shift 6
+	NOT  shift 7
+	IF  shift 8
+	'='  shift 9
+	'-'  shift 10
+	'+'  shift 11
+	'*'  shift 12
+	'/'  shift 13
+	'~'  shift 16
+	'('  shift 17
+	'>'  shift 18
+	'<'  shift 19
+	.  error
+
+	expr  goto 24
+
+
+state 7
+	expr : NOT . expr  (20)
+
+	NAME  shift 2
+	NUMBER  shift 3
+	EQ  shift 4
+	AND  shift 5
+	OR  shift 6
+	NOT  shift 7
+	IF  shift 8
+	'='  shift 9
+	'-'  shift 10
+	'+'  shift 11
+	'*'  shift 12
+	'/'  shift 13
+	'~'  shift 16
+	'('  shift 17
+	'>'  shift 18
+	'<'  shift 19
+	.  error
+
+	expr  goto 25
+
+
+state 8
+	expr : IF . expr expr expr  (21)
+
+	NAME  shift 2
+	NUMBER  shift 3
+	EQ  shift 4
+	AND  shift 5
+	OR  shift 6
+	NOT  shift 7
+	IF  shift 8
+	'='  shift 9
+	'-'  shift 10
+	'+'  shift 11
+	'*'  shift 12
+	'/'  shift 13
+	'~'  shift 16
+	'('  shift 17
+	'>'  shift 18
+	'<'  shift 19
+	.  error
+
+	expr  goto 26
+
+
+state 9
+	expr : '=' . NAME expr  (8)
+
+	NAME  shift 27
+	.  error
+
+
+state 10
+	expr : '-' . expr expr  (11)
+
+	NAME  shift 2
+	NUMBER  shift 3
+	EQ  shift 4
+	AND  shift 5
+	OR  shift 6
+	NOT  shift 7
+	IF  shift 8
+	'='  shift 9
+	'-'  shift 10
+	'+'  shift 11
+	'*'  shift 12
+	'/'  shift 13
+	'~'  shift 16
+	'('  shift 17
+	'>'  shift 18
+	'<'  shift 19
+	.  error
+
+	expr  goto 28
+
+
+state 11
+	expr : '+' . expr expr  (10)
+
+	NAME  shift 2
+	NUMBER  shift 3
+	EQ  shift 4
+	AND  shift 5
+	OR  shift 6
+	NOT  shift 7
+	IF  shift 8
+	'='  shift 9
+	'-'  shift 10
+	'+'  shift 11
+	'*'  shift 12
+	'/'  shift 13
+	'~'  shift 16
+	'('  shift 17
+	'>'  shift 18
+	'<'  shift 19
+	.  error
+
+	expr  goto 29
+
+
+state 12
+	expr : '*' . expr expr  (12)
+
+	NAME  shift 2
+	NUMBER  shift 3
+	EQ  shift 4
+	AND  shift 5
+	OR  shift 6
+	NOT  shift 7
+	IF  shift 8
+	'='  shift 9
+	'-'  shift 10
+	'+'  shift 11
+	'*'  shift 12
+	'/'  shift 13
+	'~'  shift 16
+	'('  shift 17
+	'>'  shift 18
+	'<'  shift 19
+	.  error
+
+	expr  goto 30
+
+
+state 13
+	expr : '/' . expr expr  (13)
+
+	NAME  shift 2
+	NUMBER  shift 3
+	EQ  shift 4
+	AND  shift 5
+	OR  shift 6
+	NOT  shift 7
+	IF  shift 8
+	'='  shift 9
+	'-'  shift 10
+	'+'  shift 11
+	'*'  shift 12
+	'/'  shift 13
+	'~'  shift 16
+	'('  shift 17
+	'>'  shift 18
+	'<'  shift 19
+	.  error
+
+	expr  goto 31
+
+
+state 14
+	toplevel : '?' .  (4)
+
+	.  reduce 4
+
+
+state 15
+	toplevel : '.' .  (5)
+
+	.  reduce 5
+
+
+state 16
+	expr : '~' . expr  (14)
+
+	NAME  shift 2
+	NUMBER  shift 3
+	EQ  shift 4
+	AND  shift 5
+	OR  shift 6
+	NOT  shift 7
+	IF  shift 8
+	'='  shift 9
+	'-'  shift 10
+	'+'  shift 11
+	'*'  shift 12
+	'/'  shift 13
+	'~'  shift 16
+	'('  shift 17
+	'>'  shift 18
+	'<'  shift 19
+	.  error
+
+	expr  goto 32
+
+
+state 17
+	expr : '(' . expr ')'  (15)
+
+	NAME  shift 2
+	NUMBER  shift 3
+	EQ  shift 4
+	AND  shift 5
+	OR  shift 6
+	NOT  shift 7
+	IF  shift 8
+	'='  shift 9
+	'-'  shift 10
+	'+'  shift 11
+	'*'  shift 12
+	'/'  shift 13
+	'~'  shift 16
+	'('  shift 17
+	'>'  shift 18
+	'<'  shift 19
+	.  error
+
+	expr  goto 33
+
+
+state 18
+	expr : '>' . expr expr  (16)
+
+	NAME  shift 2
+	NUMBER  shift 3
+	EQ  shift 4
+	AND  shift 5
+	OR  shift 6
+	NOT  shift 7
+	IF  shift 8
+	'='  shift 9
+	'-'  shift 10
+	'+'  shift 11
+	'*'  shift 12
+	'/'  shift 13
+	'~'  shift 16
+	'('  shift 17
+	'>'  shift 18
+	'<'  shift 19
+	.  error
+
+	expr  goto 34
+
+
+state 19
+	expr : '<' . expr expr  (17)
+
+	NAME  shift 2
+	NUMBER  shift 3
+	EQ  shift 4
+	AND  shift 5
+	OR  shift 6
+	NOT  shift 7
+	IF  shift 8
+	'='  shift 9
+	'-'  shift 10
+	'+'  shift 11
+	'*'  shift 12
+	'/'  shift 13
+	'~'  shift 16
+	'('  shift 17
+	'>'  shift 18
+	'<'  shift 19
+	.  error
+
+	expr  goto 35
+
+
+state 20
+	toplevel : expr .  (3)
+
+	.  reduce 3
+
+
+state 21
+	session : session toplevel . '\n'  (2)
+
+	'\n'  shift 36
+	.  error
+
+
+state 22
+	expr : EQ expr . expr  (9)
+
+	NAME  shift 2
+	NUMBER  shift 3
+	EQ  shift 4
+	AND  shift 5
+	OR  shift 6
+	NOT  shift 7
+	IF  shift 8
+	'='  shift 9
+	'-'  shift 10
+	'+'  shift 11
+	'*'  shift 12
+	'/'  shift 13
+	'~'  shift 16
+	'('  shift 17
+	'>'  shift 18
+	'<'  shift 19
+	.  error
+
+	expr  goto 37
+
+
+state 23
+	expr : AND expr . expr  (19)
+
+	NAME  shift 2
+	NUMBER  shift 3
+	EQ  shift 4
+	AND  shift 5
+	OR  shift 6
+	NOT  shift 7
+	IF  shift 8
+	'='  shift 9
+	'-'  shift 10
+	'+'  shift 11
+	'*'  shift 12
+	'/'  shift 13
+	'~'  shift 16
+	'('  shift 17
+	'>'  shift 18
+	'<'  shift 19
+	.  error
+
+	expr  goto 38
+
+
+state 24
+	expr : OR expr . expr  (18)
+
+	NAME  shift 2
+	NUMBER  shift 3
+	EQ  shift 4
+	AND  shift 5
+	OR  shift 6
+	NOT  shift 7
+	IF  shift 8
+	'='  shift 9
+	'-'  shift 10
+	'+'  shift 11
+	'*'  shift 12
+	'/'  shift 13
+	'~'  shift 16
+	'('  shift 17
+	'>'  shift 18
+	'<'  shift 19
+	.  error
+
+	expr  goto 39
+
+
+state 25
+	expr : NOT expr .  (20)
+
+	.  reduce 20
+
+
+state 26
+	expr : IF expr . expr expr  (21)
+
+	NAME  shift 2
+	NUMBER  shift 3
+	EQ  shift 4
+	AND  shift 5
+	OR  shift 6
+	NOT  shift 7
+	IF  shift 8
+	'='  shift 9
+	'-'  shift 10
+	'+'  shift 11
+	'*'  shift 12
+	'/'  shift 13
+	'~'  shift 16
+	'('  shift 17
+	'>'  shift 18
+	'<'  shift 19
+	.  error
+
+	expr  goto 40
+
+
+state 27
+	expr : '=' NAME . expr  (8)
+
+	NAME  shift 2
+	NUMBER  shift 3
+	EQ  shift 4
+	AND  shift 5
+	OR  shift 6
+	NOT  shift 7
+	IF  shift 8
+	'='  shift 9
+	'-'  shift 10
+	'+'  shift 11
+	'*'  shift 12
+	'/'  shift 13
+	'~'  shift 16
+	'('  shift 17
+	'>'  shift 18
+	'<'  shift 19
+	.  error
+
+	expr  goto 41
+
+
+state 28
+	expr : '-' expr . expr  (11)
+
+	NAME  shift 2
+	NUMBER  shift 3
+	EQ  shift 4
+	AND  shift 5
+	OR  shift 6
+	NOT  shift 7
+	IF  shift 8
+	'='  shift 9
+	'-'  shift 10
+	'+'  shift 11
+	'*'  shift 12
+	'/'  shift 13
+	'~'  shift 16
+	'('  shift 17
+	'>'  shift 18
+	'<'  shift 19
+	.  error
+
+	expr  goto 42
+
+
+state 29
+	expr : '+' expr . expr  (10)
+
+	NAME  shift 2
+	NUMBER  shift 3
+	EQ  shift 4
+	AND  shift 5
+	OR  shift 6
+	NOT  shift 7
+	IF  shift 8
+	'='  shift 9
+	'-'  shift 10
+	'+'  shift 11
+	'*'  shift 12
+	'/'  shift 13
+	'~'  shift 16
+	'('  shift 17
+	'>'  shift 18
+	'<'  shift 19
+	.  error
+
+	expr  goto 43
+
+
+state 30
+	expr : '*' expr . expr  (12)
+
+	NAME  shift 2
+	NUMBER  shift 3
+	EQ  shift 4
+	AND  shift 5
+	OR  shift 6
+	NOT  shift 7
+	IF  shift 8
+	'='  shift 9
+	'-'  shift 10
+	'+'  shift 11
+	'*'  shift 12
+	'/'  shift 13
+	'~'  shift 16
+	'('  shift 17
+	'>'  shift 18
+	'<'  shift 19
+	.  error
+
+	expr  goto 44
+
+
+state 31
+	expr : '/' expr . expr  (13)
+
+	NAME  shift 2
+	NUMBER  shift 3
+	EQ  shift 4
+	AND  shift 5
+	OR  shift 6
+	NOT  shift 7
+	IF  shift 8
+	'='  shift 9
+	'-'  shift 10
+	'+'  shift 11
+	'*'  shift 12
+	'/'  shift 13
+	'~'  shift 16
+	'('  shift 17
+	'>'  shift 18
+	'<'  shift 19
+	.  error
+
+	expr  goto 45
+
+
+state 32
+	expr : '~' expr .  (14)
+
+	.  reduce 14
+
+
+state 33
+	expr : '(' expr . ')'  (15)
+
+	')'  shift 46
+	.  error
+
+
+state 34
+	expr : '>' expr . expr  (16)
+
+	NAME  shift 2
+	NUMBER  shift 3
+	EQ  shift 4
+	AND  shift 5
+	OR  shift 6
+	NOT  shift 7
+	IF  shift 8
+	'='  shift 9
+	'-'  shift 10
+	'+'  shift 11
+	'*'  shift 12
+	'/'  shift 13
+	'~'  shift 16
+	'('  shift 17
+	'>'  shift 18
+	'<'  shift 19
+	.  error
+
+	expr  goto 47
+
+
+state 35
+	expr : '<' expr . expr  (17)
+
+	NAME  shift 2
+	NUMBER  shift 3
+	EQ  shift 4
+	AND  shift 5
+	OR  shift 6
+	NOT  shift 7
+	IF  shift 8
+	'='  shift 9
+	'-'  shift 10
+	'+'  shift 11
+	'*'  shift 12
+	'/'  shift 13
+	'~'  shift 16
+	'('  shift 17
+	'>'  shift 18
+	'<'  shift 19
+	.  error
+
+	expr  goto 48
+
+
+state 36
+	session : session toplevel '\n' .  (2)
+
+	.  reduce 2
+
+
+state 37
+	expr : EQ expr expr .  (9)
+
+	.  reduce 9
+
+
+state 38
+	expr : AND expr expr .  (19)
+
+	.  reduce 19
+
+
+state 39
+	expr : OR expr expr .  (18)
+
+	.  reduce 18
+
+
+state 40
+	expr : IF expr expr . expr  (21)
+
+	NAME  shift 2
+	NUMBER  shift 3
+	EQ  shift 4
+	AND  shift 5
+	OR  shift 6
+	NOT  shift 7
+	IF  shift 8
+	'='  shift 9
+	'-'  shift 10
+	'+'  shift 11
+	'*'  shift 12
+	'/'  shift 13
+	'~'  shift 16
+	'('  shift 17
+	'>'  shift 18
+	'<'  shift 19
+	.  error
+
+	expr  goto 49
+
+
+state 41
+	expr : '=' NAME expr .  (8)
+
+	.  reduce 8
+
+
+state 42
+	expr : '-' expr expr .  (11)
+
+	.  reduce 11
+
+
+state 43
+	expr : '+' expr expr .  (10)
+
+	.  reduce 10
+
+
+state 44
+	expr : '*' expr expr .  (12)
+
+	.  reduce 12
+
+
+state 45
+	expr : '/' expr expr .  (13)
+
+	.  reduce 13
+
+
+state 46
+	expr : '(' expr ')' .  (15)
+
+	.  reduce 15
+
+
+state 47
+	expr : '>' expr expr .  (16)
+
+	.  reduce 16
+
+
+state 48
+	expr : '<' expr expr .  (17)
+
+	.  reduce 17
+
+
+state 49
+	expr : IF expr expr expr .  (21)
+
+	.  reduce 21
+
+
+23 terminals, 4 nonterminals
+22 grammar rules, 50 states
+
+grammar parser grammar
+symbol# value# symbol
+     0      0  $end
+     1    256  error
+     2    257  NAME
+     3    258  NUMBER
+     4    259  EQ
+     5    260  AND
+     6    261  OR
+     7    262  NOT
+     8    263  IF
+     9     61  '='
+    10     45  '-'
+    11     43  '+'
+    12     42  '*'
+    13     47  '/'
+    14    264  UMINUS
+    15     10  '\n'
+    16     63  '?'
+    17     46  '.'
+    18    126  '~'
+    19     40  '('
+    20     41  ')'
+    21     62  '>'
+    22     60  '<'
+    23    265  $accept
+    24    266  session
+    25    267  expr
+    26    268  toplevel
